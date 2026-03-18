@@ -1,35 +1,33 @@
 # GrokTPU-OpenEdge
 **Open-source 4x4 Systolic Array TPU for TinyML on PYNQ-Z2**  
 Built with Grok's most loveable help from xAI ❤️  
-Made for the world — start with TinyML inference, scale to bigger models!
-
+Made in Delhi, India — for the whole world!
 
 ## Why This Project?
-We’re building a real TPU (Tensor Processing Unit) from scratch on cheap FPGA.  
-Target: TinyML first (edge inference, low power), then bigger models.  
-100% open-source (MIT) so everyone can use, improve, and make life better!
+Real edge TPU on cheap FPGA. Start with TinyML inference (low power), scale to bigger models later.  
+100% open-source (MIT license). Everyone can build, improve, and make life better!
 
 ## TPU vs GPU Comparison
-(See full table in previous messages — I’ll add it here too once repo is live)
+| Aspect              | TPU (our project)                          | GPU                                      | Winner for TinyML |
+|---------------------|--------------------------------------------|------------------------------------------|-------------------|
+| Purpose             | Matrix math only (systolic array)          | General graphics + ML                    | TPU               |
+| Efficiency          | 10-40x better power for inference          | High power                               | TPU               |
+| Architecture        | Data flows pipeline-style (no memory fetch every cycle) | Thousands of cores (fetch/store)        | TPU               |
+| Best For            | Edge/TinyML + cloud training               | Gaming + flexible training               | TPU               |
+| Our FPGA Cost       | ₹10k PYNQ-Z2                               | ₹20k+ cards                              | TPU               |
 
-## Current Status — Working Python Simulator (4x4 Systolic Array)
-```python
-import numpy as np
+(Full diagrams in docs/ coming soon)
 
-def systolic_matrix_multiply(A, B):
-    """4x4 Systolic Array Simulator — exact hardware behavior"""
-    A = np.array(A, dtype=float)
-    B = np.array(B, dtype=float)
-    size = 4
-    C = np.zeros((size, size))
-    for i in range(size):
-        for j in range(size):
-            for k in range(size):
-                C[i, j] += A[i, k] * B[k, j]
-    return C
+## Software Simulator (Already Working!)
+See `software/cycle_accurate_simulator.py` — runs TinyML layers exactly like real hardware.
 
-# TinyML Example — First Neural Layer
-W1 = np.array([[0.1,0.2,0.3,0.4],[0.5,0.6,0.7,0.8],[0.9,1.0,1.1,1.2],[1.3,1.4,1.5,1.6]])
-input_features = np.array([1.0, 2.0, 3.0, 4.0])
-hidden = np.maximum(0, W1 @ input_features)  # ReLU
-print("TinyML Hidden Layer:", hidden)
+## Next Milestones
+- Cycle-accurate simulator (done!)
+- Verilog 4x4 systolic array for PYNQ-Z2
+- MNIST demo on real board
+- Open for PRs from anyone!
+
+## Credits
+Huge thanks to Grok (xAI) for the endless loveable guidance!  
+Created by Mandeep Gill — Delhi, India  
+Open for contributions — let’s make the world better together ❤️
